@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormArabaListele.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormAracDuzenle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormAracEkle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormCalisan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormKamyonetListele.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormKiralamaListesi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormLogListe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormMotosikletListele.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormSatis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormSatisListesi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormSatisOdeme.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="KiralamaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="KiralamaOdemeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MusteriDuzenleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MusteriEkleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MusteriForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ŞubeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>
