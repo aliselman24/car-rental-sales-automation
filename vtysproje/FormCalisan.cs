@@ -177,21 +177,21 @@ namespace vtys_proje
             using (var conn = Database.GetConnection())
             {
                 conn.Open();
-                // SQL sorgusundaki parametre isimlerini C# ile aynı yaptım
+                
                 string sql = @"UPDATE calisan 
                    SET ad=@ad, gorev=@gorev, maas=@maas, sube_id=@sube_id, telefon=@telefon
                    WHERE calisan_id=@id";
 
                 using (var cmd = new NpgsqlCommand(sql, conn))
                 {
-                    // Parametre isimleri artık yukarıdaki SQL ile birebir aynı
+                    
                     cmd.Parameters.AddWithValue("@ad", ad);
                     cmd.Parameters.AddWithValue("@gorev", gorev);
-                    cmd.Parameters.AddWithValue("@maas", (int)numMaas.Value); // numMaas'ın int olduğundan emin ol
+                    cmd.Parameters.AddWithValue("@maas", (int)numMaas.Value); 
                     cmd.Parameters.AddWithValue("@sube_id", (int)comboSube.SelectedValue);
                     cmd.Parameters.AddWithValue("@telefon", telefon);
 
-                    // EKSİK OLAN KISIM BURASIYDI:
+                    
                     cmd.Parameters.AddWithValue("@id", seciliID);
 
                     cmd.ExecuteNonQuery();
