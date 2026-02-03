@@ -4,7 +4,7 @@ using Npgsql;
 public static class Database
 {
     public static string ConnectionString =
-        "Host=localhost;Port=5432;Username=postgres;Password=Selman2005;Database=vtys_proje;";
+        "Host=localhost;Port=5432;Username=postgres;Password=;Database=vtys_proje;";
 
     public static NpgsqlConnection GetConnection()
     {
@@ -29,3 +29,4 @@ public static class Database
     }
 
 }
+
