@@ -1,74 +1,78 @@
-# 🚗 Car Gallery & Rental Automation (Galeri Otomasyonu)
+# 🚗 Araç Kiralama ve Satış Otomasyonu
 
-![C#](https://img.shields.io/badge/Language-C%23-239120?style=for-the-badge&logo=c-sharp)
-![.NET](https://img.shields.io/badge/Framework-.NET%20Windows%20Forms-512BD4?style=for-the-badge&logo=dotnet)
-![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql)
+![C#](https://img.shields.io/badge/Dil-C%23-239120?style=flat-square&logo=csharp&logoColor=white)
+![.NET 10](https://img.shields.io/badge/Framework-.NET%2010%20WinForms-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/Veritabanı-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Lisans](https://img.shields.io/badge/Lisans-MIT-0F766E?style=flat-square)
 
-## 📝 Proje Hakkında (About)
-Bu proje, bir araç galerisinin günlük operasyonlarını (araç kiralama, satış, stok yönetimi, müşteri takibi) dijitalleştiren kapsamlı bir **Masaüstü Otomasyon Uygulamasıdır**. 
+## 📝 Proje Hakkında
 
-C# Windows Forms ve PostgreSQL veritabanı kullanılarak geliştirilmiştir. Proje, sadece veri saklamakla kalmaz; satış ve kiralama işlemlerinde **Transaction (ACID)** yapısını kullanarak finansal veri bütünlüğünü garanti altına alır. Araç türleri (Araba, Kamyonet, Motosiklet) arasındaki hiyerarşik yapı veritabanında özelleştirilmiş tablolarla yönetilir.
+Bu proje, bir araç galerisinin günlük operasyonlarını (araç kiralama, satış, stok takibi, müşteri yönetimi, finans ve personel işlemleri) dijitalleştiren kapsamlı bir **Windows Forms Masaüstü Otomasyon Uygulamasıdır**.
 
-## 🚀 Teknik Özellikler (Technical Highlights)
+**.NET 10 (C# WinForms)** ve **PostgreSQL (`Npgsql 10`)** kullanılarak geliştirilmiştir. Kritik satış ve kiralama süreçlerinde **ACID Transaction** yapısını kullanarak finansal ve stoksal veri bütünlüğünü garanti altına alır.
 
-Bu projeyi sıradan bir otomasyondan ayıran teknik detaylar:
+## 🚀 Teknik Özellikler
 
-* **PostgreSQL & Npgsql Entegrasyonu:** Veritabanı bağlantısı için ADO.NET mantığı ile `Npgsql` kütüphanesi kullanılarak saf SQL sorguları ile yüksek performanslı işlemler yapılır.
-* **ACID Transactions:** Satış ve Kiralama işlemleri kritik süreçlerdir. Ödeme alınırken veya araç stoktan düşülürken hata oluşursa, `BeginTransaction`, `Commit` ve `Rollback` blokları sayesinde işlem tamamen iptal edilir; yarım kalmış (tutarsız) veri oluşmaz.
-* **Database Logging (Loglama):** Sistem üzerindeki kritik işlemler (Satış, Kiralama, Teslim Alma vb.) veritabanındaki özel bir `logkayit` tablosuna tarih ve işlem detayıyla birlikte otomatik olarak kaydedilir.
-* **İlişkisel Veritabanı Tasarımı:** * Araçlar, "Super Type / Sub Type" mantığıyla tasarlanmıştır. Ortak özellikler `arac` tablosunda, türe özgü özellikler ise `araba` (kasa tipi), `kamyonet` (dingil sayısı) ve `motosiklet` (motor hacmi) tablolarında tutulur.
-* **Dinamik UI Yönetimi:** Araç ekleme/düzenleme formlarında seçilen araç türüne göre (Araba, Kamyonet vb.) arayüzdeki input alanları dinamik olarak değişir.
+- **PostgreSQL & Npgsql Entegrasyonu:** ADO.NET yaklaşımıyla parametreli SQL sorguları ve yüksek performanslı veritabanı işlemleri yürütülür.
+- **ACID Transaction Yönetimi:** Satış ve kiralama adımlarında ödeme kaydı ile araç durum güncellemesi `BeginTransaction`, `Commit` ve `Rollback` blokları içinde atomik olarak işlenir.
+- **Veritabanı Loglama (`logkayit`):** Satış, kiralama, araç ekleme/düzenleme ve teslim alma gibi kritik aksiyonlar tarih ve detay bilgisiyle kayıt altına alınır.
+- **Supertype / Subtype Veritabanı Tasarımı:** Ortak araç bilgileri `arac` tablosunda; türe özgü alanlar `araba`, `kamyonet` ve `motosiklet` alt tablolarında tutulur.
+- **Dinamik Form Arayüzü:** Araç ekleme/düzenleme ekranlarında seçilen araç türüne göre form alanları dinamik olarak güncellenir.
 
-## 📦 Modüller ve Özellikler
+## 📦 Modüller
 
-### 1. Araç Yönetimi (Vehicle Management)
-* Araç ekleme, silme, güncelleme ve listeleme.
-* Araçların durum takibi: `Müsait`, `Kirada`, `Satıldı`, `Pasif`.
-* Özelleştirilmiş filtreleme (Sadece Arabaları veya Motosikletleri listeleme).
+- **Araç Yönetimi:** Araba, kamyonet ve motosiklet ekleme, güncelleme, filtreleme ve durum takibi (`Müsait`, `Kirada`, `Satıldı`, `Pasif`).
+- **Kiralama Sistemi:** Müşteri–araç eşleştirme, tarih aralığına göre toplam ücret hesabı ve araç teslim alındığında durumun otomatik `Müsait` durumuna döndürülmesi.
+- **Satış Sistemi:** Araç satışı, stok durumunun güncellenmesi ve satış geçmişinin listelenmesi.
+- **Finans ve Ödeme:** Kiralama ve satış işlemleri için kalan borç takibi ve ödeme türü (Nakit, Kredi Kartı, Havale) kayıtları.
+- **Personel ve Şube Yönetimi:** Çalışanların şubelere atanması ve şube bazlı listeleme.
 
-### 2. Kiralama Sistemi (Rental System)
-* Müşteri ve araç seçimi ile kiralama sözleşmesi oluşturma.
-* Tarih aralığına göre otomatik **Toplam Ücret Hesaplama**.
-* Araç teslim alma süreci:
-    * Teslim alındığında araç durumu otomatik `Müsait`'e döner.
-    * Kiralama durumu `Teslim Edildi` olarak güncellenir.
+## 📁 Proje Yapısı
 
-### 3. Satış Sistemi (Sales System)
-* Araç satışı yapıldığında stoktan düşme (`Satıldı` durumuna çekme).
-* Satış işlemlerinin tarihçesini görüntüleme.
+```text
+car-rental-sales-automation/
+├── .github/workflows/
+│   └── dotnet-desktop.yml     # GitHub Actions .NET 10 Windows derleme iş akışı
+├── Database.cs                # Merkezi PostgreSQL bağlantı yönetimi
+├── Program.cs                 # Uygulama giriş noktası
+├── *Form*.cs / *.Designer.cs  # WinForms ekranları (Araç, Kiralama, Satış, Müşteri, Şube, Log)
+├── database_script.sql        # PostgreSQL şema ve başlangıç script'i
+├── vtys_proje.csproj          # .NET 10 WinForms proje dosyası (Npgsql 10.0.0)
+├── vtys_proje.slnx            # Visual Studio çözüm dosyası
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-### 4. Finans ve Ödeme (Accounting)
-* **Parçalı Ödeme Takibi:** Bir kiralama veya satış işlemi için "Kalan Borç" takibi yapılır.
-* Ödeme türleri (Nakit, Kredi Kartı, Havale) ile tahsilat kaydı.
+## 🛠️ Kurulum ve Çalıştırma
 
-### 5. Personel ve Şube (HR & Branch)
-* Çalışanların şubelere atanması.
-* Şube bazlı çalışan listeleme ve yönetimi.
+### 1. Depoyu Klonlayın
 
+```bash
+git clone https://github.com/aliselman24/car-rental-sales-automation.git
+cd car-rental-sales-automation
+```
 
+### 2. Veritabanını Hazırlayın
 
-## 🛠 Kurulum ve Çalıştırma (Setup)
+1. PostgreSQL üzerinde `vtys_proje` adında bir veritabanı oluşturun.
+2. Kök dizindeki `database_script.sql` dosyasını veritabanında çalıştırarak tabloları oluşturun.
+3. `Database.cs` içerisindeki `ConnectionString` değerini yerel PostgreSQL şifrenize göre güncelleyin:
 
-1. **Veritabanı Kurulumu:**
-   * PostgreSQL üzerinde `vtys_proje` adında bir veritabanı oluşturun.
-   * Proje klasöründeki (varsa) `database_script.sql` dosyasını çalıştırın veya tabloları manuel oluşturun.
+```csharp
+public static string ConnectionString =
+    "Host=localhost;Port=5432;Username=postgres;Password=YOUR_PASSWORD;Database=vtys_proje;";
+```
 
-2. **Bağlantı Ayarı:**
-   * `Database.cs` dosyasını açın ve `ConnectionString` değişkenini kendi yerel ayarlarınıza göre güncelleyin:
-     ```csharp
-     public static string ConnectionString = "Host=localhost;Port=5432;Username=postgres;Password=YOUR_PASSWORD;Database=vtys_proje;";
-     ```
+### 3. Derleyin ve Çalıştırın
 
-3. **Derleme:**
-   * Projeyi Visual Studio ile açın (`.sln` dosyası).
-   * `F5` tuşuna basarak veya "Start" diyerek çalıştırın.
+```powershell
+dotnet restore vtys_proje.slnx
+dotnet run --project vtys_proje.csproj
+```
 
-## 📂 Sınıf Yapısı (Key Classes)
+Alternatif olarak `vtys_proje.slnx` dosyasını Visual Studio ile açıp `F5` ile başlatabilirsiniz.
 
-* `Database.cs`: Singleton benzeri yapıyla merkezi veritabanı bağlantısı ve Loglama metodunu yönetir.
-* `Form1.cs`: Ana kontrol paneli ve menü yönlendirmeleri.
-* `KiralamaForm.cs`: Kiralama iş mantığı ve ücret hesaplamaları.
-* `FormAracEkle.cs`: Dinamik panel yönetimi ile çok tipli araç kaydı.
+## 📄 Lisans
 
----
-*Developed by Ali Selman Erkan - Computer Engineering Student at Sakarya University*
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.

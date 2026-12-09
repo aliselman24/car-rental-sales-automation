@@ -1,0 +1,24 @@
+# Kullanıcıya özel ve geçici Visual Studio dosyaları
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+
+# Derleme çıktıları
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+*.log
+*.pdb
+*.cache
+
+# NuGet ve yayın dosyaları
+*.nupkg
+publish/
+artifacts/
+.env

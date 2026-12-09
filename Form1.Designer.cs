@@ -67,7 +67,7 @@
             btnListele.Name = "btnListele";
             btnListele.Size = new Size(237, 34);
             btnListele.TabIndex = 1;
-            btnListele.Text = "Araçları Listele";
+            btnListele.Text = "Araçları Listele / Yenile";
             btnListele.UseVisualStyleBackColor = true;
             btnListele.Click += btnListele_Click;
             // 

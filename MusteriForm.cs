@@ -75,7 +75,7 @@ namespace vtys_proje
 
             // 3) Düzenleme formunu aç ve ID’yi gönder
             MusteriDuzenleForm frm = new MusteriDuzenleForm();
-            frm.MusteriID = id;     // <<< BURASI ÖNEMLİ
+            frm.MusteriID = id;     
             frm.ShowDialog();
 
             // 4) Form kapandıktan sonra listeyi yenile

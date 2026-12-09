@@ -232,7 +232,7 @@ namespace vtys_proje
                             cmd.ExecuteNonQuery();
                         }
 
-                        // 2) Araç durumunu Kirada yap (durum kolonu varsa)
+                        // 2) Araç durumunu Kirada yap 
                         string sqlArac = @"UPDATE arac 
                                    SET durum = 'Kirada'
                                    WHERE arac_id = @id";

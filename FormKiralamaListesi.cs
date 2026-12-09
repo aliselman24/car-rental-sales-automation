@@ -58,7 +58,7 @@ namespace vtys_proje
 
             KiralamalariGetir();
 
-            // Teslim Et buton sütunu daha önce eklendiyse tekrar ekleme
+            
             if (!dgvKiralama.Columns.Contains("islem"))
             {
                 DataGridViewButtonColumn teslimBtn = new DataGridViewButtonColumn();
@@ -70,7 +70,7 @@ namespace vtys_proje
                 dgvKiralama.Columns.Add(teslimBtn);
             }
 
-            // Başlıklar (kolonlar geldikten sonra)
+            
             if (dgvKiralama.Columns.Contains("kalan_borc"))
                 dgvKiralama.Columns["kalan_borc"].HeaderText = "Kalan Borç (₺)";
 
