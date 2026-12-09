@@ -46,7 +46,7 @@ namespace vtys_proje
         {
             z frm = new z();
             frm.ShowDialog();
-            AraclariGetir(); // yeni araç eklendikten sonra listeyi yenile
+            AraclariGetir(); // yeni araÃ§ eklendikten sonra listeyi yenile
         }
 
 
@@ -55,7 +55,7 @@ namespace vtys_proje
         {
             if (dgvArac.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Düzenlemek için bir araç seçin.");
+                MessageBox.Show("DÃ¼zenlemek iÃ§in bir araÃ§ seÃ§in.");
                 return;
             }
 
@@ -65,7 +65,7 @@ namespace vtys_proje
             frm.aracId = id;
             frm.ShowDialog();
 
-            AraclariGetir(); // Güncellemeden sonra liste yenilensin
+            AraclariGetir(); // GÃ¼ncellemeden sonra liste yenilensin
         }
 
         private void btnMusteriIslemleri_Click(object sender, EventArgs e)
@@ -94,7 +94,7 @@ namespace vtys_proje
 
         private void btnSube_Click(object sender, EventArgs e)
         {
-            ÞubeForm f = new ÞubeForm();
+            ÅžubeForm f = new ÅžubeForm();
             f.ShowDialog();
         }
 
@@ -126,7 +126,7 @@ namespace vtys_proje
         {
             if (dgvArac.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Lütfen bir araç seçin.");
+                MessageBox.Show("LÃ¼tfen bir araÃ§ seÃ§in.");
                 return;
             }
 
@@ -137,22 +137,22 @@ namespace vtys_proje
                 dgvArac.SelectedRows[0].Cells["durum"].Value.ToString();
             if (dgvArac.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Lütfen bir araç seçin.");
+                MessageBox.Show("LÃ¼tfen bir araÃ§ seÃ§in.");
                 return;
             }
 
 
             string durum = dgvArac.SelectedRows[0].Cells["durum"].Value.ToString();
 
-            if (durum == "Kirada" || durum == "Satýldý")
+            if (durum == "Kirada" || durum == "SatÄ±ldÄ±")
             {
-                MessageBox.Show("Kirada veya satýlmýþ araç pasif yapýlamaz.");
+                MessageBox.Show("Kirada veya satÄ±lmÄ±ÅŸ araÃ§ pasif yapÄ±lamaz.");
                 return;
             }
 
             if (durum == "Pasif")
             {
-                MessageBox.Show("Araç zaten pasif.");
+                MessageBox.Show("AraÃ§ zaten pasif.");
                 return;
             }
 
@@ -168,7 +168,7 @@ namespace vtys_proje
                 }
             }
 
-            MessageBox.Show("Araç pasif yapýldý.");
+            MessageBox.Show("AraÃ§ pasif yapÄ±ldÄ±.");
             AraclariGetir(); // listeyi yenile
 
         }
@@ -177,7 +177,7 @@ namespace vtys_proje
         {
             if (dgvArac.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Lütfen bir araç seçin.");
+                MessageBox.Show("LÃ¼tfen bir araÃ§ seÃ§in.");
                 return;
             }
 
@@ -188,7 +188,7 @@ namespace vtys_proje
                 dgvArac.SelectedRows[0].Cells["durum"].Value.ToString();
             if (dgvArac.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Lütfen bir araç seçin.");
+                MessageBox.Show("LÃ¼tfen bir araÃ§ seÃ§in.");
                 return;
             }
 
@@ -197,14 +197,14 @@ namespace vtys_proje
 
             if (durum != "Pasif")
             {
-                MessageBox.Show("Sadece pasif araçlar aktifleþtirilebilir.");
+                MessageBox.Show("Sadece pasif araÃ§lar aktifleÅŸtirilebilir.");
                 return;
             }
 
             using (var conn = Database.GetConnection())
             {
                 conn.Open();
-                string sql = "UPDATE arac SET durum='Müsait' WHERE arac_id=@id";
+                string sql = "UPDATE arac SET durum='MÃ¼sait' WHERE arac_id=@id";
 
                 using (var cmd = new NpgsqlCommand(sql, conn))
                 {
@@ -213,7 +213,7 @@ namespace vtys_proje
                 }
             }
 
-            MessageBox.Show("Araç tekrar müsait yapýldý.");
+            MessageBox.Show("AraÃ§ tekrar mÃ¼sait yapÄ±ldÄ±.");
             AraclariGetir(); // listeyi yenile
 
         }
